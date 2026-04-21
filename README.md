@@ -1,43 +1,56 @@
 # fledge-demo
 
-Demo project showcasing [fledge](https://github.com/CorvidLabs/fledge) -- the dev-lifecycle CLI.
+A bookmark API built with [Hono](https://hono.dev) + [Bun](https://bun.sh), managed with [fledge](https://github.com/CorvidLabs/fledge).
 
-This project was scaffolded, tested, and reported on using fledge itself. It demonstrates how fledge handles a real Rust project: task running, dependency analysis, code metrics, environment diagnostics, and changelog generation.
+This project demonstrates how fledge manages the full dev lifecycle for a TypeScript web API: task running, dependency analysis, code metrics, environment diagnostics, and changelog generation.
 
 ## Quick Start
 
 ```bash
-cargo build
-cargo test
+bun install
+bun run dev
+```
+
+The API runs at `http://localhost:3000`.
+
+## API
+
+```
+GET    /health              Health check
+GET    /bookmarks           List all bookmarks
+GET    /bookmarks?tag=x     Filter by tag
+GET    /bookmarks/:id       Get one bookmark
+POST   /bookmarks           Create bookmark (JSON: url, title, tags)
+DELETE /bookmarks/:id       Delete bookmark
 ```
 
 ## Using fledge
 
 ```bash
-# Run tasks defined in fledge.toml
-fledge run test
-fledge run ci
-
-# Analyze dependencies
-fledge deps
-fledge deps --json
-
-# Code metrics
-fledge metrics
-
-# Environment check
-fledge doctor
-
-# Check CI status
-fledge checks
+fledge run              # List available tasks
+fledge run test         # Run tests
+fledge run ci           # Full CI pipeline
+fledge deps             # List dependencies from bun.lock
+fledge deps --json      # Structured dependency report
+fledge metrics          # Lines of code by language
+fledge doctor           # Environment health check
+fledge changelog        # Generate changelog from tags
+fledge checks           # CI status from GitHub
 ```
 
 ## Project Structure
 
-- `src/main.rs` -- CLI entry point (clap)
-- `src/greet.rs` -- Greeting module with i18n support
-- `src/config.rs` -- App configuration with serde serialization
-- `fledge.toml` -- Task definitions for fledge
+```
+src/
+  index.ts              Server entry point
+  store.ts              In-memory bookmark store
+  store.test.ts         Store unit tests
+  routes/
+    health.ts           Health endpoint
+    bookmarks.ts        Bookmark CRUD endpoints
+    bookmarks.test.ts   API integration tests
+fledge.toml             Task definitions
+```
 
 ## License
 

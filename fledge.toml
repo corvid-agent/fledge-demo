@@ -1,10 +1,11 @@
 [tasks]
-build = "cargo build"
-test = "cargo test"
-lint = "cargo clippy -- -D warnings"
-fmt-check = "cargo fmt --check"
+dev = "bun run --watch src/index.ts"
+start = "bun run src/index.ts"
+test = "bun test"
+lint = "bunx biome check src/"
+fmt = "bunx biome format src/ --write"
+typecheck = "bunx tsc --noEmit"
 
 [tasks.ci]
-cmd = "cargo test && cargo clippy -- -D warnings && cargo fmt --check"
-description = "Run full CI pipeline"
-deps = ["build"]
+cmd = "bun test && bunx biome check src/ && bunx tsc --noEmit"
+description = "Run full CI pipeline (tests, lint, typecheck)"
