@@ -6,6 +6,10 @@ lint = "bunx biome check src/"
 fmt = "bunx biome format src/ --write"
 typecheck = "bunx tsc --noEmit"
 
-[tasks.ci]
-cmd = "bun test && bunx biome check src/ && bunx tsc --noEmit"
+[lanes.ci]
 description = "Run full CI pipeline (tests, lint, typecheck)"
+steps = ["lint", "test", "typecheck"]
+
+[lanes.check]
+description = "Quick format and lint check"
+steps = ["fmt", "lint"]
