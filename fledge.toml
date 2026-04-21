@@ -1,0 +1,10 @@
+[tasks]
+build = "cargo build"
+test = "cargo test"
+lint = "cargo clippy -- -D warnings"
+fmt-check = "cargo fmt --check"
+
+[tasks.ci]
+cmd = "cargo test && cargo clippy -- -D warnings && cargo fmt --check"
+description = "Run full CI pipeline"
+deps = ["build"]
